@@ -1,4 +1,4 @@
-﻿# ltk-level-kernel
+# ltk-level-kernel
 
 Code and paper sources for the manuscript **"A Loss-Trajectory Kernel for Early Model
 Selection Is a Level Kernel on Rank-One Pools: Identity, Audit, and a Design-Time Screen"**,
@@ -22,7 +22,7 @@ python exp/verify_paper_numbers.py
 ```
 
 The LaTeX build needs a TeX distribution providing `pdflatex` and `bibtex`. Local copies of
-the class and style files are shipped under `paper/texdeps/`, so the build does not depend on
+the class and style files are shipped under `texdeps/`, so the build does not depend on
 the state of your TeX installation.
 
 ## Contents
