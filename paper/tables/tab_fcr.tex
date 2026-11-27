@@ -1,0 +1,32 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Confident events and wrong-winner events per ranker under the sample-split McNemar test, summed over seeds and checkpoints. The rate is descriptive: the events are not independent (they are seeds crossed with the analysed checkpoints), so the effective sample size is the seed count, not the event count.}
+\label{tab:fcr}
+\begin{tabular}{llccc}
+\toprule
+pool & ranker & confident events & wrong winner & rate \\
+\midrule
+C10 cross & B0 (val acc) & 29 & 17 & 0.586 \\
+C10 cross & LTK--kPCA & 35 & 35 & 1.000 \\
+C10 cross & oracle KRR & 84 & 84 & 1.000 \\
+C10 cross & random & 135 & 123 & 0.911 \\
+\midrule
+C100 cross & B0 (val acc) & 27 & 3 & 0.111 \\
+C100 cross & LTK--kPCA & 27 & 0 & 0.000 \\
+C100 cross & oracle KRR & 27 & 2 & 0.074 \\
+C100 cross & random & 160 & 143 & 0.894 \\
+\midrule
+CIFAR-100 control & B0 (val acc) & 192 & 0 & 0.000 \\
+CIFAR-100 control & LTK--kPCA & 192 & 0 & 0.000 \\
+CIFAR-100 control & oracle KRR & 192 & 192 & 1.000 \\
+CIFAR-100 control & random & 189 & 141 & 0.746 \\
+\midrule
+C100 transformer & B0 (val acc) & 18 & 5 & 0.278 \\
+C100 transformer & LTK--kPCA & 8 & 8 & 1.000 \\
+C100 transformer & oracle KRR & 8 & 8 & 1.000 \\
+C100 transformer & random & 126 & 102 & 0.810 \\
+\bottomrule
+\end{tabular}
+\end{table}

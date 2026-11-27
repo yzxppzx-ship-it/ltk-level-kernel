@@ -1,0 +1,32 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{The paper's ranker, unchanged, applied to four input representations: only the mean loss level; only the trajectory shape with each run's mean removed from the \emph{raw} curve (which does not remove the level---see the text); only the trajectory shape with each run's mean removed from the standardised representation $z$; and the full pool-standardised curve. Every row is evaluated with the pipeline's own protocol---one pick per \emph{seed}, regret averaged over seeds and over checkpoints 10, 20 and 40---and Kendall $\tau$ is against the final ranking, again per seed.}
+\label{tab:kernel_variants}
+\begin{tabular}{llcc}
+\toprule
+pool & representation & top-1 regret & Kendall $\tau$ \\
+\midrule
+C10 cross & level only & 0.00130 & +0.722 \\
+C10 cross & shape only, raw mean removed & 0.00054 & +0.651 \\
+C10 cross & shape only, level removed in $z$ & 0.03859 & +0.151 \\
+C10 cross & full kernel & 0.00130 & +0.759 \\
+\midrule
+C100 cross & level only & 0.00000 & +1.000 \\
+C100 cross & shape only, raw mean removed & 0.00000 & +0.733 \\
+C100 cross & shape only, level removed in $z$ & 0.16091 & +0.000 \\
+C100 cross & full kernel & 0.00000 & +1.000 \\
+\midrule
+CIFAR-100 control & level only & 0.00000 & +1.000 \\
+CIFAR-100 control & shape only, raw mean removed & 0.00000 & +1.000 \\
+CIFAR-100 control & shape only, level removed in $z$ & 0.41523 & -0.189 \\
+CIFAR-100 control & full kernel & 0.00000 & +0.867 \\
+\midrule
+C100 transformer & level only & 0.01682 & +0.600 \\
+C100 transformer & shape only, raw mean removed & 0.01659 & +0.511 \\
+C100 transformer & shape only, level removed in $z$ & 0.00000 & +0.456 \\
+C100 transformer & full kernel & 0.01682 & +0.600 \\
+\bottomrule
+\end{tabular}
+\end{table*}

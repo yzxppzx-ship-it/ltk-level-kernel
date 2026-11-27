@@ -1,0 +1,40 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Top-1 simple regret of every deployable operationalisation of the same loss-trajectory kernel (and of the free baseline), in accuracy fractions, at checkpoint 10 and at the last checkpoint. The fifth column is on checkpoint 10: regret as a fraction of the pool's accuracy spread. The last column counts the distinct configurations the ranker chooses over \emph{every} seed and checkpoint of the run, so 1 means its preference is fixed.}
+\label{tab:ops}
+\begin{tabular}{llcccc}
+\toprule
+pool & ranker & SR@10 & SR@last & SR@10/spread & \#picks \\
+\midrule
+C10 cross & B0 (val acc) & 0.00141 & 0.00054 & 0.0221 & 3 \\
+C10 cross & LTK--kPCA & 0.00130 & 0.00130 & 0.0203 & 1 \\
+C10 cross & LTK--KRR & 0.00358 & 0.00912 & 0.0561 & 4 \\
+C10 cross & LTK--anchor & 0.00141 & 0.00054 & 0.0221 & 3 \\
+C10 cross & power law & 0.00130 & 0.00130 & 0.0203 & 1 \\
+C10 cross & random & 0.03829 & 0.03829 & 0.5994 & 7 \\
+\midrule
+C100 cross & B0 (val acc) & 0.00035 & 0.00070 & 0.0019 & 2 \\
+C100 cross & LTK--kPCA & 0.00000 & 0.00000 & 0.0000 & 1 \\
+C100 cross & LTK--KRR & 0.00122 & 0.00035 & 0.0067 & 2 \\
+C100 cross & LTK--anchor & 0.00035 & 0.00070 & 0.0019 & 2 \\
+C100 cross & power law & 0.00000 & 0.00000 & 0.0000 & 1 \\
+C100 cross & random & 0.09472 & 0.09472 & 0.5178 & 6 \\
+\midrule
+CIFAR-100 control & B0 (val acc) & 0.00000 & 0.00000 & 0.0000 & 1 \\
+CIFAR-100 control & LTK--kPCA & 0.00000 & 0.00000 & 0.0000 & 1 \\
+CIFAR-100 control & LTK--KRR & 0.06249 & 0.07498 & 0.1290 & 2 \\
+CIFAR-100 control & LTK--anchor & 0.00000 & 0.00000 & 0.0000 & 1 \\
+CIFAR-100 control & power law & 0.00000 & 0.00000 & 0.0000 & 1 \\
+CIFAR-100 control & random & 0.28791 & 0.28791 & 0.5943 & 5 \\
+\midrule
+C100 transformer & B0 (val acc) & 0.01682 & 0.00000 & 0.0625 & 3 \\
+C100 transformer & LTK--kPCA & 0.01682 & 0.01682 & 0.0625 & 1 \\
+C100 transformer & LTK--KRR & 0.01541 & 0.01577 & 0.0572 & 2 \\
+C100 transformer & LTK--anchor & 0.01682 & 0.00000 & 0.0625 & 3 \\
+C100 transformer & power law & 0.01682 & 0.01682 & 0.0625 & 1 \\
+C100 transformer & random & 0.08354 & 0.08354 & 0.3103 & 6 \\
+\bottomrule
+\end{tabular}
+\end{table*}

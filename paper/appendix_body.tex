@@ -1,0 +1,101 @@
+\appendix
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\renewcommand{\thetable}{\Alph{section}.\arabic{table}}
+\renewcommand{\thefigure}{\Alph{section}.\arabic{figure}}
+
+\section{The finite-sample screen}
+\label{app:dmin}
+
+Table~\ref{tab:dmin} tabulates the main text's paired formula (Eq.~5) across sample sizes, from the
+discordance rates measured on each pool. The formula sizes a \emph{test set}; the resolution of the
+seed-level experiment is a different quantity (Table~3 of the main text), and
+the identifiability section of the main text explains why the two differ.
+
+\input{tables/tab_dmin}
+
+\section{Probe-size bias of the effective-dimension estimate}
+\label{app:probe}
+
+The participation ratio is biased at finite sample size, so we use a fixed probe of
+$n_p=2000$ test images for every configuration and checkpoint. To check that this choice does
+not drive the reported numbers, we trained one CIFAR-100 model for 15 epochs, embedded the
+full 10000-image test set once, and recomputed the participation ratio on random subsets of
+increasing size, with 20 repetitions per size.
+
+The bias at $n_p=2000$ is $\nProbeBiasPct\%$ and the seed-to-seed spread of $d_{\mathrm{eff}}$
+reported in the main text is far larger, so the comparisons in the spectral section of the main text are not
+artefacts of the probe size (Table~\ref{tab:probe}).
+
+\input{tables/tab_probe}
+
+\section{Sensitivity to the weighting over the top-\texorpdfstring{$k$}{k} axis}
+\label{app:weight}
+
+The primary endpoint is the $k=1$ term, but the coverage curve depends on how the regret is
+averaged over $k$. We recomputed the kernel-minus-baseline difference under three weightings:
+the $k=1$ term alone, the uniform mean used in the main text, and an inverse-$k$ weighting
+motivated by the observation that uniform coverage weighting is unstable at the extremes
+\cite{traub2024augrc}.
+
+\input{tables/tab_weighting}
+
+Table~\ref{tab:weighting} reports the three weightings. The ordering between the two rankers is
+the same under all three weightings on both datasets,
+and the sign flips between datasets under every weighting. The comparison therefore does not
+depend on the weighting; the \emph{magnitudes} do, and the pooled $k=1$ entry
+($\nPooledDeltaSr$) is the one the main text quotes as its endpoint.
+
+\section{False-confidence procedure and counts}
+\label{app:fcr}
+
+The false-confidence rate asks how often a validation set declares the top two candidates
+separated while the eventual winner is someone else. Three details make it interpretable.
+First, the top two are selected on one half of the validation set and the McNemar test is run
+on the other half, so the selection is not tested on the same samples that produced it.
+Second, every rate is read against two nulls: a permutation null, and an oracle floor computed
+by simulating a selector that knows the true accuracies but reads them from a finite test set.
+Third, a checkpoint is only counted when the test is significant, and we report the number of
+such events rather than only the rate.
+
+\input{tables/tab_fcr}
+
+The pattern is consistent with the rest of the paper, once one reading is corrected. In the two
+pools where the loss order equals the accuracy order (CIFAR-100 cross and the control pool) the
+level rule is never confidently wrong. On the transformer pool it is confidently wrong in every
+one of its confident events, and on CIFAR-10, the pool that cannot resolve its own top two, in
+all of them: the fixed preference showing up as a confident error. The oracle-calibrated KRR is
+confidently wrong in every event of the control pool, but that is a property of kernel ridge
+regression under rank-one geometry---its predictions shrink toward the pool mean, so it
+systematically under-scores the best configuration---rather than evidence that oracle
+information is unreliable. And the event counts are not independent: they are \nNSeeds{} seeds
+crossed with sixteen checkpoints, so the effective sample size is the seed count, and the rates
+in Table~\ref{tab:fcr} are descriptive.
+
+\section{When a power law is not a level rule}
+\label{app:extrap}
+
+Proposition~1 of the main text covers rankers whose score is a function of the Gram matrix. It
+does not cover a power-law extrapolation, because the fit has two free parameters per run and
+therefore no common profile whose residuals could be ``independent of $i$''. The gap is real
+rather than formal. Take an exactly rank-one family, $\ell_i(t)=c_t+u_i d_t$ with
+$c_t=3t^{-0.2}$ and $d_t=0.8\,t^{-0.8}$, and $u=(-1,0,1,2,5,20)$. Fitting
+$\log \ell_i(t)=a+b\log t$ on the prefix $t\le 10$ and predicting at $T=40$ gives
+$[1.56,1.44,1.37,1.34,1.34,1.81]$, which is not monotone in $u$: the predicted best run is
+$u=2$, not $u=-1$. The extrapolator's pick on that family also \emph{moves} with the fit
+window---$u=5$ for a window of three or five epochs, $u=2$ at ten to fifteen, then $u=1$,
+$u=0$, and $u=-1$ only when the window spans the whole horizon. So its top pick is not
+checkpoint-invariant even under an exact rank-one premise, and the proposition's part (iii)
+does not transfer to it. The arithmetic is reproduced by
+\path{exp/extrap_counterexample.py}.
+
+What saves the empirical claim is a property of the pools rather than of the method: the fitted
+slopes of the loss curves are nearly parallel, so the intercept ordering is the level ordering.
+That is why EXTRAP and kernel PCA make the same pick on all four constructed pools, and why we report
+that coincidence as a measurement (the operationalisations section of the main text) rather than as a corollary of
+Proposition~1 of the main text. A pool whose configurations differ in \emph{schedule shape}
+would separate them, and that is the experiment we would run next.
+
+{\footnotesize
+}
+

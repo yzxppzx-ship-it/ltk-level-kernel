@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{The cost formula on the four pools. $\rho_1$ is the share of variance carried by the first singular value of the pool-standardised loss matrix, $\tau_{\ell a}$ the Kendall rank correlation between the mean training-loss level and the final accuracy, spread the accuracy range across configurations. The fifth column is the kernel's top-1 regret in accuracy fractions, which is checkpoint-invariant here and therefore a single number; the last is the kernel's regret normalised by the spread, i.e.\ Equation~\eqref{eq:levelcost} evaluated on the full pool.}
+\label{tab:diag}
+\begin{tabular}{lccccc}
+\toprule
+pool & $\rho_1$ & $\tau_{\ell a}$ & spread & kernel regret & kernel/spread \\
+\midrule
+C10 cross & 0.9900 & -0.714 & 0.0639 & +0.00130 & +0.0203 \\
+C100 cross & 0.9912 & -1.000 & 0.1829 & +0.00000 & +0.0000 \\
+CIFAR-100 control & 0.9848 & -1.000 & 0.4845 & +0.00000 & +0.0000 \\
+C100 transformer & 0.9884 & -0.600 & 0.2692 & +0.01682 & +0.0625 \\
+\bottomrule
+\end{tabular}
+\end{table*}

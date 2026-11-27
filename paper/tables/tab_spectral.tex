@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Spectral collapse per run, under both definitions of the event. The columns give, in the order $d_{\mathrm{eff}}$/rank90/condition number, the number of runs in which the statistic falls below half its peak (or, for the condition number, rises above twice its minimum) \emph{at least once} after the extremum, and the number in which it \emph{stays} there to the end of training---the definition the protocol registered. The third column redoes the participation-ratio event with the three-consecutive-checkpoint rule. Censored counts runs whose extremum falls in the last two checkpoints, so no post-extremum fall can be observed at all. The count depends on the statistic and on the definition, which is the paper's point.}
+\label{tab:spectral}
+\begin{tabular}{lccccc}
+\toprule
+pool & 1-pt (deff/r90/cond) & stays & 3-pt (deff) & cens. & runs \\
+\midrule
+C10 cross & 0/4/15 & 0/0/2 & 0 & 0 & 84 \\
+C100 cross & 0/0/8 & 0/0/0 & 0 & 4 & 72 \\
+CIFAR-100 control & 10/36/36 & 0/23/36 & 1 & 7 & 72 \\
+C100 transformer & 0/0/0 & 0/0/0 & 0 & 37 & 72 \\
+\bottomrule
+\end{tabular}
+\end{table*}

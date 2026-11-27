@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{The two measurements the decision rests on, crossed, over the \nLcbNPools{} external pools at five checkpoints (pool-checkpoint cells); the cells are descriptive, not a calibrated rule. Where $\tau_{\ell a}=-1$ the level rule is exact and no curve-based ranker can beat it, whatever $\rho_1$ is; where $\tau_{\ell a}\neq-1$ the level rule costs about a seventh of the spread even at high $\rho_1$. Entries are mean normalised regret.}
+\label{tab:screen}
+\begin{tabular}{lcccc}
+\toprule
+cell & $n$ & level & kPCA & B0 \\
+\midrule
+high $\rho_1$ (${>}0.97$), $\tau_{\ell a}=-1$ & 268 & 0.000 & 0.023 & 0.004 \\
+high $\rho_1$, $\tau_{\ell a}\neq-1$ & 2,718 & 0.148 & 0.187 & 0.065 \\
+low $\rho_1$, $\tau_{\ell a}=-1$ & 443 & 0.000 & 0.017 & 0.007 \\
+low $\rho_1$, $\tau_{\ell a}\neq-1$ & 14,071 & 0.163 & 0.187 & 0.065 \\
+\bottomrule
+\end{tabular}
+\end{table}

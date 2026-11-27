@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\caption{Same kernel, same rankers, only the input switched: each pool-standardised curve is the validation-accuracy prefix instead of the training-loss prefix. $\Delta$ is the paired seed-level mean difference from the free baseline in percentage points (positive = kernel worse). $p_{\mathrm{ex}}$ is the exact paired sign-flip test and $p_{\mathrm{Holm}}$ corrects it over the four pools for each ranker. The two kernels make the same top pick in 81.5\% of (pool, seed, checkpoint) cells, because the validation-accuracy matrix is itself close to rank one ($\rho_1=0.95--0.98$ at $t=20$).}
+\label{tab:valacc}
+\begin{tabular}{llccccccc}
+\toprule
+pool & ranker & $\Delta$ (pp) & $p_{\mathrm{ex}}$ & $p_{\mathrm{Holm}}$ & ranker & $\Delta$ (pp) & $p_{\mathrm{ex}}$ & $p_{\mathrm{Holm}}$ \\
+\midrule
+C10 cross & kPCA & -0.035 & 0.2188 & 0.4375 & KRR & +0.608 & 0.0010 & 0.0020 \\
+C100 cross & kPCA & -0.030 & 0.0005 & 0.0020 & KRR & +0.101 & 0.0005 & 0.0020 \\
+CIFAR-100 control & kPCA & +0.000 & 1.0000 & 1.0000 & KRR & +7.498 & 0.0005 & 0.0020 \\
+C100 transformer & kPCA & +0.930 & 0.0005 & 0.0020 & KRR & +0.870 & 0.0005 & 0.0020 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\caption{External replication on \nLcbNDatasets{} LCBench datasets (\nLcbNPools{} pools; median top-1 gap \nLcbGapMedianPp{} points, so most pools cannot resolve their own top two). Normalised regret \eqref{eq:normregret}, averaged over checkpoints 10, 20, 30 and 40, separately for the random six-configuration, random twenty-configuration and near-tie families; the last three columns are the paired difference from the free baseline over all pools (positive = worse), its 95\% interval from a bootstrap that resamples datasets, and the share of pools on which the ranker beats the free baseline.}
+\label{tab:lcbench}
+\begin{tabular}{lcccccc}
+\toprule
+ranker & NR r6 & NR r20 & NR tight & $\Delta$ & 95\% CI & beats B0 \\
+\midrule
+B0 (free baseline) & 0.028 & 0.020 & 0.249 & --- & --- & --- \\
+level rule & 0.124 & 0.081 & 0.372 & +0.0875 & [+0.0556, +0.1222] & 19\% \\
+LTK--kPCA & 0.117 & 0.157 & 0.378 & +0.1164 & [+0.0893, +0.1454] & 15\% \\
+LTK--KRR & 0.313 & 0.189 & 0.552 & +0.2424 & [+0.2052, +0.2795] & 10\% \\
+power law & 0.125 & 0.090 & 0.366 & +0.0899 & [+0.0570, +0.1265] & 22\% \\
+learned (cross-dataset) & 0.100 & 0.058 & 0.288 & +0.0517 & [+0.0361, +0.0667] & 18\% \\
+learned, no val-acc & 0.181 & 0.132 & 0.429 & +0.1419 & [+0.1093, +0.1766] & 17\% \\
+\bottomrule
+\end{tabular}
+\end{table*}

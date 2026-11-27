@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\caption{Kernel minus free baseline, at the seed level: each seed is one replicate, the per-seed statistic is the mean over checkpoints of the top-1 regret difference, and the test is paired over seeds. Positive means the kernel is worse. $p_{\mathrm{ex}}$ is the exact paired sign-flip test, whose floor with $S$ seeds is $2/2^{S}$; $p_{\mathrm{Holm}}$ corrects it over the sixteen (pool, operationalisation) tests (four pools by four operationalisations); the four anchor rows are identical to the baseline row ($\Delta=0$, $p=1$) and the four power-law rows duplicate the kPCA row by construction; the anchor rows enter the family at $p=1$ and the power-law rows at the kPCA row's $p$, rather than being dropped. Coincident rows are displayed once: the anchor rows coincide with the baseline row and the power-law rows with the kPCA row. In the delta column, 'identical' means the two rankers made the same pick at every checkpoint and seed. Averages are over the sixteen checkpoints $t=10,\ldots,40$; the early-window ($t\le20$) variant is reported in the text. The six tests at the exact-test floor are identical by construction, so their adjusted $p$ is the family size (sixteen) times the floor; Table~5 applies the same rule within its own family, where the multiplier varies by rank. MDE is the 80\% minimum detectable difference of the same design, and 'sep.' says whether the observed difference exceeds it.}
+\label{tab:paired}
+\begin{tabular}{llcccccc}
+\toprule
+pool & ranker & $\Delta$ (pp) & 95\% CI & $p_{\mathrm{ex}}$ & $p_{\mathrm{Holm}}$ & MDE & sep. \\
+\midrule
+C10 cross & LTK--kPCA & +0.0222 & [-0.0251, +0.0695] & 0.3242 & 1.0000 & 0.066 & no \\
+C10 cross & LTK--KRR & +0.6994 & [+0.6220, +0.7768] & 0.0005 & 0.0078 & 0.108 & yes \\
+\midrule
+C100 cross & LTK--kPCA & -0.0295 & [-0.0390, -0.0200] & 0.0005 & 0.0078 & 0.013 & yes \\
+C100 cross & LTK--KRR & +0.0777 & [+0.0545, +0.1008] & 0.0005 & 0.0078 & 0.032 & yes \\
+\midrule
+CIFAR-100 control & LTK--kPCA & +0.0000 & --- & --- & --- & --- & identical \\
+CIFAR-100 control & LTK--KRR & +7.3031 & [+7.1497, +7.4564] & 0.0005 & 0.0078 & 0.214 & yes \\
+\midrule
+C100 transformer & LTK--kPCA & +0.9937 & [+0.8884, +1.0990] & 0.0005 & 0.0078 & 0.147 & yes \\
+C100 transformer & LTK--KRR & +0.8846 & [+0.7726, +0.9965] & 0.0005 & 0.0078 & 0.156 & yes \\
+\bottomrule
+\end{tabular}
+\end{table*}

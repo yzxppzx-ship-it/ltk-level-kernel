@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\caption{How far the Gram matrix actually moves between checkpoints 10 and 40, per seed and averaged (results/kernel\_drift.json, results/near\_rank\_one.json). $\rho_1(t)$ is the first singular share at checkpoint $t$; raw drift is $\|K_{10}-K_{40}\|_F/\|K_{40}\|_F$; $JKJ$ drift is the same ratio for the centred matrix the ranker actually consumes; rotation is the angle between the leading centered-Gram eigenvectors; $\lambda_2/\lambda_1$ is the eigen-gap at $t=40$; and the last two columns are the Davis--Kahan bounds $\arcsin(\|\Delta K\|_2/\delta)$, for the raw kernel and for $JKJ$. No cell is certified by the bound (Section~\ref{sec:what}); the pick is stable, the certificate is not.}
+\label{tab:drift}
+\begin{tabular}{lcccccccc}
+\toprule
+pool & $\rho_1(10)$ & $\rho_1(40)$ & raw drift & $JKJ$ drift & rotation & $\lambda_2/\lambda_1$ & DK (raw $K$) & DK ($JKJ$) \\
+\midrule
+C10 cross & 0.9863 & 0.9898 & 0.0745 & 0.1930 & 8.2$^\circ$ & 0.066 & 10.6$^\circ$ & 9.1$^\circ$ \\
+C100 cross & 0.9861 & 0.9911 & 0.0640 & 0.1609 & 6.7$^\circ$ & 0.064 & 9.7$^\circ$ & 7.5$^\circ$ \\
+CIFAR-100 control & 0.9936 & 0.9847 & 0.0905 & 0.1751 & 6.2$^\circ$ & 0.109 & 12.8$^\circ$ & 9.5$^\circ$ \\
+C100 transformer & 0.9687 & 0.9884 & 0.0966 & 0.2065 & 9.6$^\circ$ & 0.546 & 24.2$^\circ$ & 24.0$^\circ$ \\
+\bottomrule
+\end{tabular}
+\end{table*}

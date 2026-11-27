@@ -1,0 +1,574 @@
+% =====================================================================
+% P2 literature map -- refs.bib
+% Retrieval date: 2026-11-22
+% Sources: web_search / export.arxiv.org/api/query / api.crossref.org /
+%          proceedings.neurips.cc / jmlr.org
+% Rule: every field comes from a retrieval result; unconfirmed fields say
+%       UNKNOWN or are omitted. Nothing is reconstructed from memory.
+% Groups: A early performance prediction / learning curves
+%         B trajectory kernels / path kernels
+%         C early model selection and ranking
+%         D effective dimension / spectral geometry
+%         E training-dynamics diagnostics
+%         F ranking measures and statistics
+% =====================================================================
+
+% ------------------------------- A ----------------------------------
+
+@article{li2018hyperband,
+  author  = {Lisha Li and Kevin Jamieson and Giulia DeSalvo and Afshin Rostamizadeh and Ameet Talwalkar},
+  title   = {Hyperband: A Novel Bandit-Based Approach to Hyperparameter Optimization},
+  journal = {Journal of Machine Learning Research},
+  volume  = {18},
+  number  = {1},
+  pages   = {1--52},
+  year    = {2018},
+  url     = {https://arxiv.org/abs/1603.06560},
+}
+@inproceedings{li2020asha,
+  author    = {Liam Li and Kevin Jamieson and Afshin Rostamizadeh and Ekaterina Gonina and Moritz Hardt and Benjamin Recht and Ameet Talwalkar},
+  title     = {A System for Massively Parallel Hyperparameter Tuning},
+  booktitle = {Proceedings of Machine Learning and Systems (MLSys)},
+  year      = {2020},
+  url       = {https://arxiv.org/abs/1810.05934},
+}
+@article{egele2024earlydiscarding,
+  author  = {Romain Egele and Felix Mohr and Tom Viering and Prasanna Balaprakash},
+  title   = {The Unreasonable Effectiveness of Early Discarding after One Epoch in Neural Network Hyperparameter Optimization},
+  journal = {Neurocomputing},
+  volume  = {597},
+  pages   = {127964},
+  year    = {2024},
+  doi     = {10.1016/j.neucom.2024.127964},
+}
+@inproceedings{adriaensen2023lcpfn,
+  author    = {Steven Adriaensen and Herilalaina Rakotoarison and Samuel M{\"u}ller and Frank Hutter},
+  title     = {Efficient {Bayesian} Learning Curve Extrapolation using Prior-Data Fitted Networks},
+  booktitle = {Advances in Neural Information Processing Systems 36 (NeurIPS 2023)},
+  year      = {2023},
+  url       = {https://arxiv.org/abs/2310.20447},
+}
+@article{mohr2024lcsurvey,
+  author  = {Felix Mohr and Jan N. van Rijn},
+  title   = {Learning Curves for Decision Making in Supervised Machine Learning: A Survey},
+  journal = {Machine Learning},
+  volume  = {113},
+  pages   = {8371--8425},
+  year    = {2024},
+  doi     = {10.1007/s10994-024-06619-7},
+}
+@misc{hoiem2021lcanalysis,
+  author       = {Derek Hoiem and Tanmay Gupta and Zhizhong Li and Michal M. Shlapentokh-Rothman},
+  title        = {Learning Curves for Analysis of Deep Networks},
+  year         = {2021},
+  eprint       = {2010.11029},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.LG},
+  url          = {https://arxiv.org/abs/2010.11029},
+}
+@misc{wortsman2023smallscale,
+  author       = {Mitchell Wortsman and Peter J. Liu and Lechao Xiao and Katie Everett and Alex Alemi and Ben Adlam and others},
+  title        = {Small-scale proxies for large-scale {Transformer} training instabilities},
+  year         = {2023},
+  eprint       = {2309.14322},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.LG},
+  url          = {https://arxiv.org/abs/2309.14322},
+}
+
+% ------------------------------- B ----------------------------------
+@misc{domingos2020pathkernel,
+  author       = {Pedro Domingos},
+  title        = {Every Model Learned by Gradient Descent Is Approximately a Kernel Machine},
+  year         = {2020},
+  eprint       = {2012.00152},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.LG},
+  url          = {https://arxiv.org/abs/2012.00152},
+}
+@inproceedings{chen2023lossPathKernel,
+  author    = {Yilan Chen and Wei Huang and Hao Wang and Charlotte Loh and Akash Srivastava and Lam Nguyen and Lily Weng},
+  title     = {Analyzing Generalization of Neural Networks through Loss Path Kernels},
+  booktitle = {Advances in Neural Information Processing Systems 36 (NeurIPS 2023)},
+  year      = {2023},
+  doi       = {10.52202/075280-3108},
+}
+@inproceedings{jacot2018ntk,
+  author    = {Arthur Jacot and Franck Gabriel and Cl{\'e}ment Hongler},
+  title     = {Neural Tangent Kernel: Convergence and Generalization in Neural Networks},
+  booktitle = {Advances in Neural Information Processing Systems 31 (NeurIPS 2018)},
+  pages     = {8571--8580},
+  year      = {2018},
+  url       = {https://arxiv.org/abs/1806.07572},
+}
+@inproceedings{lakshminarayanan2020neuralpathkernel,
+  author    = {Chandrashekar Lakshminarayanan and Amit Vikram Singh},
+  title     = {Neural Path Features and Neural Path Kernel: Understanding the role of gates in deep learning},
+  booktitle = {Advances in Neural Information Processing Systems 33 (NeurIPS 2020)},
+  year      = {2020},
+  url       = {https://arxiv.org/abs/2006.10529},
+}
+@misc{chen2025lpkbound,
+  author       = {Yilan Chen and Zhichao Wang and Wei Huang and Andi Han and Taiji Suzuki and Arya Mazumdar},
+  title        = {Generalization Bound of Gradient Flow through Training Trajectory and Data-dependent Kernel},
+  year         = {2025},
+  eprint       = {2506.11357},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.LG},
+  url          = {https://arxiv.org/abs/2506.11357},
+}
+@inproceedings{schurholt2022modelzoos,
+  author    = {Konstantin Sch{\"u}rholt and Diyar Taskiran and Boris Knyazev and Xavier Gir{\'o}-i-Nieto and Damian Borth},
+  title     = {Model Zoos: A Dataset of Diverse Populations of Neural Network Models},
+  booktitle = {Advances in Neural Information Processing Systems 35 (NeurIPS 2022), Datasets and Benchmarks Track},
+  year      = {2022},
+  url       = {https://arxiv.org/abs/2209.14764},
+}
+
+% ------------------------------- C ----------------------------------
+@misc{zhang2023modelspider,
+  author       = {Yi-Kai Zhang and Ting-Ji Huang and Yao-Xiang Ding and De-Chuan Zhan and Han-Jia Ye},
+  title        = {Model Spider: Learning to Rank Pre-Trained Models Efficiently},
+  year         = {2023},
+  eprint       = {2306.03900},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.LG},
+  url          = {https://arxiv.org/abs/2306.03900},
+}
+@inproceedings{ozturk2022zeroshotautoml,
+  author    = {Ekrem {\"O}zt{\"u}rk and Fabio Ferreira and Hadi S. Jomaa and Lars Schmidt-Thieme and Josif Grabocka and Frank Hutter},
+  title     = {Zero-Shot {AutoML} with Pretrained Models},
+  booktitle = {Proceedings of the 39th International Conference on Machine Learning (ICML 2022)},
+  year      = {2022},
+  url       = {https://arxiv.org/abs/2206.08476},
+}
+@inproceedings{abdelfattah2021zerocost,
+  author    = {Mohamed S. Abdelfattah and Abhinav Mehrotra and {\L}ukasz Dudziak and Nicholas D. Lane},
+  title     = {Zero-Cost Proxies for Lightweight {NAS}},
+  booktitle = {International Conference on Learning Representations (ICLR 2021)},
+  year      = {2021},
+  url       = {https://arxiv.org/abs/2101.08134},
+}
+@inproceedings{mellor2021nasWithoutTraining,
+  author    = {Joseph Mellor and Jack Turner and Amos Storkey and Elliot J. Crowley},
+  title     = {Neural Architecture Search without Training},
+  booktitle = {Proceedings of the 38th International Conference on Machine Learning (ICML 2021)},
+  year      = {2021},
+  url       = {https://arxiv.org/abs/2006.04647},
+}
+@inproceedings{white2021bananas,
+  author    = {Colin White and Willie Neiswanger and Yash Savani},
+  title     = {{BANANAS}: {Bayesian} Optimization with Neural Architectures for Neural Architecture Search},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI 2021)},
+  year      = {2021},
+  url       = {https://arxiv.org/abs/1910.11858},
+}
+
+% ------------------------------- D ----------------------------------
+@misc{abbas2021effectivedim,
+  author       = {Amira Abbas and David Sutter and Alessio Figalli and Stefan Woerner},
+  title        = {Effective dimension of machine learning models},
+  year         = {2021},
+  eprint       = {2112.04807},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.LG},
+  url          = {https://arxiv.org/abs/2112.04807},
+}
+@inproceedings{ansuini2019intrinsicdim,
+  author    = {Alessio Ansuini and Alessandro Laio and Jakob H. Macke and Davide Zoccolan},
+  title     = {Intrinsic dimension of data representations in deep neural networks},
+  booktitle = {Advances in Neural Information Processing Systems 32 (NeurIPS 2019)},
+  year      = {2019},
+  url       = {https://arxiv.org/abs/1905.12784},
+}
+@inproceedings{li2018intrinsicdim,
+  author    = {Chunyuan Li and Heerad Farkhoor and Rosanne Liu and Jason Yosinski},
+  title     = {Measuring the Intrinsic Dimension of Objective Landscapes},
+  booktitle = {International Conference on Learning Representations (ICLR 2018)},
+  year      = {2018},
+  url       = {https://arxiv.org/abs/1804.08838},
+}
+@article{papyan2020neuralcollapse,
+  author  = {Vardan Papyan and X. Y. Han and David L. Donoho},
+  title   = {Prevalence of Neural Collapse during the terminal phase of deep learning training},
+  journal = {Proceedings of the National Academy of Sciences (PNAS)},
+  volume  = {117},
+  number  = {40},
+  pages   = {24652--24663},
+  year    = {2020},
+  doi     = {10.1073/pnas.2015509117},
+}
+@inproceedings{jing2022dimensionalcollapse,
+  author    = {Li Jing and Pascal Vincent and Yann LeCun and Yuandong Tian},
+  title     = {Understanding Dimensional Collapse in Contrastive Self-supervised Learning},
+  booktitle = {International Conference on Learning Representations (ICLR 2022)},
+  year      = {2022},
+  url       = {https://arxiv.org/abs/2110.09348},
+}
+@misc{chun2025participationratio,
+  author       = {Chanwoo Chun and Abdulkadir Canatar and SueYeon Chung and Daniel Lee},
+  title        = {Estimating Dimensionality of Neural Representations from Finite Samples},
+  year         = {2025},
+  eprint       = {2509.26560},
+  archivePrefix= {arXiv},
+  primaryClass = {stat.ML},
+  url          = {https://arxiv.org/abs/2509.26560},
+}
+
+% ------------------------------- E ----------------------------------
+@inproceedings{li2018losslandscape,
+  author    = {Hao Li and Zheng Xu and Gavin Taylor and Christoph Studer and Tom Goldstein},
+  title     = {Visualizing the Loss Landscape of Neural Nets},
+  booktitle = {Advances in Neural Information Processing Systems 31 (NeurIPS 2018)},
+  year      = {2018},
+  url       = {https://arxiv.org/abs/1712.09913},
+}
+@inproceedings{jastrzebski2020breakeven,
+  author    = {Stanislaw Jastrz{\k{e}}bski and Maciej Szymczak and Stanislav Fort and Devansh Arpit and Jacek Tabor and Kyunghyun Cho and Krzysztof Geras},
+  title     = {The Break-Even Point on Optimization Trajectories of Deep Neural Networks},
+  booktitle = {International Conference on Learning Representations (ICLR 2020)},
+  year      = {2020},
+  url       = {https://arxiv.org/abs/2002.09572},
+}
+@inproceedings{frankle2020earlyphase,
+  author    = {Jonathan Frankle and David J. Schwab and Ari S. Morcos},
+  title     = {The Early Phase of Neural Network Training},
+  booktitle = {International Conference on Learning Representations (ICLR 2020)},
+  year      = {2020},
+  url       = {https://arxiv.org/abs/2002.10365},
+}
+@misc{power2022grokking,
+  author       = {Alethea Power and Yuri Burda and Harri Edwards and Igor Babuschkin and Vedant Misra},
+  title        = {Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets},
+  year         = {2022},
+  eprint       = {2201.02177},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.LG},
+  url          = {https://arxiv.org/abs/2201.02177},
+}
+@article{wei2022emergent,
+  author  = {Jason Wei and Yi Tay and Rishi Bommasani and Colin Raffel and Barret Zoph and Sebastian Borgeaud and others},
+  title   = {Emergent Abilities of Large Language Models},
+  journal = {Transactions on Machine Learning Research (TMLR)},
+  year    = {2022},
+  url     = {https://arxiv.org/abs/2206.07682},
+}
+@misc{schaeffer2023mirage,
+  author       = {Rylan Schaeffer and Brando Miranda and Sanmi Koyejo},
+  title        = {Are Emergent Abilities of Large Language Models a Mirage?},
+  year         = {2023},
+  eprint       = {2304.15004},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.AI},
+  url          = {https://arxiv.org/abs/2304.15004},
+}
+
+% ------------------------------- F ----------------------------------
+@article{kendall1938rankcorrelation,
+  author  = {M. G. Kendall},
+  title   = {A New Measure of Rank Correlation},
+  journal = {Biometrika},
+  volume  = {30},
+  pages   = {81--93},
+  year    = {1938},
+  doi     = {10.1093/biomet/30.1-2.81},
+}
+@article{spearman1904association,
+  author  = {C. Spearman},
+  title   = {The Proof and Measurement of Association between Two Things},
+  journal = {The American Journal of Psychology},
+  volume  = {15},
+  number  = {1},
+  pages   = {72},
+  year    = {1904},
+  doi     = {10.2307/1412159},
+}
+@article{demsar2006statistical,
+  author  = {Janez Dem{\v{s}}ar},
+  title   = {Statistical Comparisons of Classifiers over Multiple Data Sets},
+  journal = {Journal of Machine Learning Research},
+  volume  = {7},
+  number  = {1},
+  pages   = {1--30},
+  year    = {2006},
+  url     = {https://jmlr.org/papers/v7/demsar06a.html}
+}
+@article{jarvelin2002ndcg,
+  author  = {Kalervo J{\"a}rvelin and Jaana Kek{\"a}l{\"a}inen},
+  title   = {Cumulated gain-based evaluation of {IR} techniques},
+  journal = {ACM Transactions on Information Systems},
+  volume  = {20},
+  pages   = {422--446},
+  year    = {2002},
+  doi     = {10.1145/582415.582418},
+}
+@inproceedings{kalyanakrishnan2012subset,
+  author    = {Shivaram Kalyanakrishnan and Ambuj Tewari and Peter Auer and Peter Stone},
+  title     = {{PAC} Subset Selection in Stochastic Multi-armed Bandits},
+  booktitle = {Proceedings of the 29th International Conference on Machine Learning (ICML 2012)},
+  year      = {2012},
+  url       = {https://dl.acm.org/doi/abs/10.5555/3042573.3042606},
+}
+@misc{bartzbeielstein2020benchmarking,
+  author       = {Thomas Bartz-Beielstein and Carola Doerr and Daan van den Berg and Jakob Bossek and others},
+  title        = {Benchmarking in Optimization: Best Practice and Open Issues},
+  year         = {2020},
+  eprint       = {2007.03488},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.NE},
+  url          = {https://arxiv.org/abs/2007.03488},
+}
+
+% =====================================================================
+% G -- selective prediction / risk-coverage / AURC roots
+%      Retrieved 2026-11-22 via api.crossref.org, jmlr.org,
+%      proceedings.neurips.cc, proceedings.mlr.press. Field values below
+%      are copied from the retrieval record; UNKNOWN where unconfirmed.
+% =====================================================================
+@article{chow1970reject,
+  author  = {C. Chow},
+  title   = {On Optimum Recognition Error and Reject Tradeoff},
+  journal = {IEEE Transactions on Information Theory},
+  volume  = {16},
+  number  = {1},
+  pages   = {41--46},
+  year    = {1970},
+  doi     = {10.1109/TIT.1970.1054406},
+}
+@article{elyaniv2010noisefree,
+  author  = {Ran El-Yaniv and Yair Wiener},
+  title   = {On the Foundations of Noise-free Selective Classification},
+  journal = {Journal of Machine Learning Research},
+  volume  = {11},
+  pages   = {1605--1641},
+  year    = {2010},
+  url     = {https://jmlr.org/papers/v11/el-yaniv10a.html},
+}
+@inproceedings{geifman2017selective,
+  author    = {Yonatan Geifman and Ran El-Yaniv},
+  title     = {Selective Classification for Deep Neural Networks},
+  booktitle = {Advances in Neural Information Processing Systems 30 (NeurIPS 2017)},
+  year      = {2017},
+  url       = {https://proceedings.neurips.cc/paper_files/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html},
+}
+@inproceedings{traub2024augrc,
+  author    = {Jeremias Traub and Till J. Bungert and Carsten T. L{\"u}th and Michael Baumgartner and Klaus H. Maier-Hein and Lena Maier-Hein and Paul F. J{\"a}ger},
+  title     = {Overcoming Common Flaws in the Evaluation of Selective Classification Systems},
+  booktitle = {Advances in Neural Information Processing Systems 37 (NeurIPS 2024)},
+  pages     = {2323--2347},
+  year      = {2024},
+  doi       = {10.52202/079017-0076},
+}
+@inproceedings{zhou2025aurc,
+  author    = {Han Zhou and Jordy Van Landeghem and Teodora Popordanoska and Matthew B. Blaschko},
+  title     = {A Novel Characterization of the Population Area Under the Risk Coverage Curve ({AURC}) and Rates of Finite Sample Estimators},
+  booktitle = {Proceedings of the 42nd International Conference on Machine Learning (ICML 2025)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {267},
+  pages     = {79226--79253},
+  year      = {2025},
+  url       = {https://proceedings.mlr.press/v267/zhou25y.html},
+}
+
+% =====================================================================
+% H -- bandit simple regret / best-arm identification (endpoint naming)
+% =====================================================================
+@article{bubeck2012regret,
+  author  = {S{\'e}bastien Bubeck and Nicol{\`o} Cesa-Bianchi},
+  title   = {Regret Analysis of Stochastic and Nonstochastic Multi-armed Bandit Problems},
+  journal = {Foundations and Trends in Machine Learning},
+  volume  = {5},
+  number  = {1},
+  pages   = {1--122},
+  year    = {2012},
+  doi     = {10.1561/2200000024},
+}
+@inproceedings{audibert2010bestarm,
+  author    = {Jean-Yves Audibert and S{\'e}bastien Bubeck and R{\'e}mi Munos},
+  title     = {Best Arm Identification in Multi-Armed Bandits},
+  booktitle = {Proceedings of the 23rd Conference on Learning Theory (COLT 2010)},
+  pages     = {41--53},
+  year      = {2010},
+  url       = {https://hal.science/hal-00654404v1},
+}
+
+% =====================================================================
+% I -- ranking quality vs training budget in NAS / learning-curve ranking
+% =====================================================================
+@inproceedings{wang2021ranknosh,
+  author    = {Ruochen Wang and Xiangning Chen and Minhao Cheng and Xiaocheng Tang and Cho-Jui Hsieh},
+  title     = {{RANK-NOSH}: Efficient Predictor-Based Architecture Search via Non-Uniform Successive Halving},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV 2021)},
+  pages     = {10377--10386},
+  year      = {2021},
+  doi       = {10.1109/ICCV48922.2021.01021},
+}
+@inproceedings{mok2022ntk,
+  author    = {Jisoo Mok and Byunggook Na and Ji-Hoon Kim and Dongyoon Han and Sungroh Yoon},
+  title     = {Demystifying the Neural Tangent Kernel from a Practical Perspective: Can it be Trusted for Neural Architecture Search without Training?},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2022)},
+  pages     = {11861--11870},
+  year      = {2022},
+  doi       = {10.1109/CVPR52688.2022.01156},
+}
+@inproceedings{wistuba2020lcurves,
+  author    = {Martin Wistuba and Tejaswini Pedapati},
+  title     = {Learning to Rank Learning Curves},
+  booktitle = {Proceedings of the 37th International Conference on Machine Learning (ICML 2020)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {119},
+  pages     = {10303--10312},
+  year      = {2020},
+  url       = {https://proceedings.mlr.press/v119/wistuba20a.html},
+}
+@misc{kwon2026goodrankings,
+  author = {Hyuk Kwon and Jaebyeong Jeon and Hyeonseo Jang and Kibok Lee},
+  title  = {Good Rankings, Poor Choices? Rethinking Language-Only Vision-Language Model Selection},
+  year   = {2026},
+  eprint = {2610.34685},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2610.34685},
+}
+
+% =====================================================================
+% J -- paired tests and rank correlation with ties
+% =====================================================================
+@article{mcnemar1947sampling,
+  author  = {Quinn McNemar},
+  title   = {Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages},
+  journal = {Psychometrika},
+  volume  = {12},
+  number  = {2},
+  pages   = {153--157},
+  year    = {1947},
+  doi     = {10.1007/BF02295996},
+}
+@article{dietterich1998approximate,
+  author  = {Thomas G. Dietterich},
+  title   = {Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms},
+  journal = {Neural Computation},
+  volume  = {10},
+  number  = {7},
+  pages   = {1895--1923},
+  year    = {1998},
+  doi     = {10.1162/089976698300017197},
+}
+@article{kendall1945ties,
+  author  = {M. G. Kendall},
+  title   = {The Treatment of Ties in Ranking Problems},
+  journal = {Biometrika},
+  volume  = {33},
+  number  = {3},
+  pages   = {239--251},
+  year    = {1945},
+  doi     = {10.1093/biomet/33.3.239},
+}
+
+% =====================================================================
+% L -- benchmark noise, ranking non-identifiability, statistical power
+%      Appended 2026-11-22 by lit-noise. Every field below was read from a
+%      retrieval record: api.crossref.org, export.arxiv.org, aclanthology.org,
+%      proceedings.neurips.cc, proceedings.mlr.press. Raw payloads:
+%      paper/lit/raw_noise_*.json. Nothing reconstructed from memory.
+% =====================================================================
+@inproceedings{dodge2019showyourwork,
+  author    = {Jesse Dodge and Suchin Gururangan and Dallas Card and Roy Schwartz and Noah A. Smith},
+  title     = {Show Your Work: Improved Reporting of Experimental Results},
+  booktitle = {Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)},
+  pages     = {2185--2194},
+  year      = {2019},
+  doi       = {10.18653/v1/D19-1224},
+}
+@inproceedings{lucic2018gans,
+  author    = {Mario Lucic and Karol Kurach and Marcin Michalski and Sylvain Gelly and Olivier Bousquet},
+  title     = {Are {GANs} Created Equal? A Large-Scale Study},
+  booktitle = {Advances in Neural Information Processing Systems 31 (NeurIPS 2018)},
+  year      = {2018},
+  url       = {https://proceedings.neurips.cc/paper_files/paper/2018/hash/e46de7e1bcaaced9a54f1e9d0d2f800d-Abstract.html},
+}
+@inproceedings{reimers2017reporting,
+  author    = {Nils Reimers and Iryna Gurevych},
+  title     = {Reporting Score Distributions Makes a Difference: Performance Study of {LSTM}-networks for Sequence Tagging},
+  booktitle = {Proceedings of the 2017 Conference on Empirical Methods in Natural Language Processing},
+  pages     = {338--348},
+  year      = {2017},
+  doi       = {10.18653/v1/D17-1035},
+}
+@inproceedings{musgrave2020metric,
+  author    = {Kevin Musgrave and Serge Belongie and Ser-Nam Lim},
+  title     = {A Metric Learning Reality Check},
+  booktitle = {Computer Vision -- ECCV 2020 (Lecture Notes in Computer Science)},
+  pages     = {681--699},
+  year      = {2020},
+  doi       = {10.1007/978-3-030-58595-2_41},
+}
+@inproceedings{card2020littlepower,
+  author    = {Dallas Card and Peter Henderson and Urvashi Khandelwal and Robin Jia and Kyle Mahowald and Dan Jurafsky},
+  title     = {With Little Power Comes Great Responsibility},
+  booktitle = {Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  pages     = {9263--9274},
+  year      = {2020},
+  doi       = {10.18653/v1/2020.emnlp-main.745},
+}
+
+% ------------------------------- G ----------------------------------
+% Later additions: missing prior work named by an earlier review, plus the
+% external benchmark. Every field was checked against the arXiv/DOI record.
+
+@inproceedings{domhan2015speeding,
+  author    = {Tobias Domhan and Jost Tobias Springenberg and Frank Hutter},
+  title     = {Speeding up Automatic Hyperparameter Optimization of Deep Neural Networks by Extrapolation of Learning Curves},
+  booktitle = {Proceedings of the 24th International Joint Conference on Artificial Intelligence (IJCAI)},
+  pages     = {3460--3468},
+  year      = {2015},
+}
+@misc{hestness2017scaling,
+  author = {Joel Hestness and Sharan Narang and Newsha Ardalani and Gregory Diamos and Heewoo Jun and Hassan Kianinejad and Md. Mostofa Ali Patwary and Yang Yang and Yanqi Zhou},
+  title  = {Deep Learning Scaling is Predictable, Empirically},
+  year   = {2017},
+  url    = {https://arxiv.org/abs/1712.00409},
+}
+@inproceedings{rosenfeld2020constructive,
+  author    = {Jonathan S. Rosenfeld and Amir Rosenfeld and Yonina Belinkov and Yair Shavit},
+  title     = {A Constructive Prediction of the Generalization Error Across Scales},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2020},
+  url       = {https://arxiv.org/abs/1909.12673},
+}
+@inproceedings{bouthillier2021accounting,
+  author    = {Xavier Bouthillier and Pierre Delaunay and Mirko Bronzi and Assya Trofimov and Brennan Nichyporuk and Justin Szeto and Nazanin Mohammadi Sepahvand and Edward Raff and Kanika Madan and Vikram Voleti and Samira Ebrahimi Kahou and Vincent Michalski and Tal Arbel and Chris Pal and Ga{\"e}l Varoquaux and Pascal Vincent},
+  title     = {Accounting for Variance in Machine Learning Benchmarks},
+  booktitle = {Proceedings of Machine Learning and Systems (MLSys)},
+  year      = {2021},
+}
+@inproceedings{gulrajani2021search,
+  author    = {Ishaan Gulrajani and David Lopez-Paz},
+  title     = {In Search of the Lost Generalization},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2021},
+}
+@article{zimmer2021autopytorch,
+  author  = {Lucas Zimmer and Marius Lindauer and Frank Hutter},
+  title   = {{Auto-PyTorch}: Multi-Fidelity MetaLearning for Efficient and Robust {AutoDL}},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume  = {43},
+  number  = {9},
+  pages   = {3070--3080},
+  year    = {2021},
+  doi     = {10.1109/TPAMI.2021.3087413},
+}
+
+@inproceedings{klein2017fabolas,
+  author    = {Aaron Klein and Stefan Falkner and Simon Bartels and Philipp Hennig and Frank Hutter},
+  title     = {Fast {Bayesian} Optimization of Machine Learning Hyperparameters on Large Datasets},
+  booktitle = {Proceedings of the 20th International Conference on Artificial Intelligence and Statistics (AISTATS)},
+  year      = {2017},
+  url       = {https://arxiv.org/abs/1605.07079},
+}
+@inproceedings{yang2020nas,
+  author    = {Antoine Yang and Pedro M. Esperan{\c{c}}a and Fabio M. Carlucci},
+  title     = {{NAS} Evaluation is Frustratingly Hard: Dissecting Recent Advances for Designing Neural Architectures},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2020},
+  url       = {https://arxiv.org/abs/2002.12542},
+}

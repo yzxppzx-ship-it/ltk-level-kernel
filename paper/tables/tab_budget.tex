@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{The same six CIFAR-100 configurations at a threefold budget. Level is the ranker that always prefers the lowest mean training loss (the limit every whole-curve comparator approaches on a rank-one pool); B0 is the free validation ranking. Regret in percentage points. The level ranker's pick is fixed at the first checkpoint and its regret never moves; the free baseline's regret falls to zero as training resolves the ordering. 6 seeds per configuration, $\tau$ between mean loss and final accuracy $-0.60$.}
+\label{tab:budget}
+\begin{tabular}{ccccc}
+\toprule
+checkpoint & level regret & B0 regret & level pick & B0 pick \\
+\midrule
+10 & 1.4100 & 1.4100 & 0 & 0 \\
+20 & 1.4100 & 1.4100 & 0 & 0 \\
+40 & 1.4100 & 1.4100 & 0 & 0 \\
+60 & 1.4100 & 1.3500 & 0 & 3 \\
+80 & 1.4100 & 1.3500 & 0 & 3 \\
+100 & 1.4100 & 0.0000 & 0 & 1 \\
+120 & 1.4100 & 0.0000 & 0 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}

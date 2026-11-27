@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{The pooled number, for reference only. The interval is a random-effects interval over pools (t with three degrees of freedom), because four clusters cannot support a percentile bootstrap; $I^2$ says how much of the variation is between pools. A pooled number is not a summary when the per-pool signs differ, which is why Table~\ref{tab:paired} is the comparison the paper uses.}
+\label{tab:pooled}
+\begin{tabular}{lccc}
+\toprule
+$\Delta$ simple regret & value & 95\% CI & note \\
+\midrule
+pooled over pools & -0.000000 & [-0.000598, +0.000598] & $I^2=0.94$, 4 pools \\
+checkpoint level & -0.000000 & [+0.001067, +0.003864] & descriptive only (64) \\
+\bottomrule
+\end{tabular}
+\end{table}

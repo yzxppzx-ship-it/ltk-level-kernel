@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{$\Delta$ between LTK--kPCA and the free baseline (negative favours the kernel) under three weightings over the top-$k$ axis, pooled over pools and checkpoints. The pooled $k=1$ entry is the number the manuscript quotes as its primary endpoint.}
+\label{tab:weighting}
+\begin{tabular}{lccc}
+\toprule
+weighting & pooled $\Delta$ & CIFAR-10 & CIFAR-100 cross \\
+\midrule
+$k=1$ (simple regret) & +0.002465 & +0.000224 & -0.000294 \\
+uniform (main text) & +0.000779 & +0.000014 & -0.000051 \\
+inverse-$k$ & +0.001456 & +0.000056 & -0.000119 \\
+\bottomrule
+\end{tabular}
+\end{table}

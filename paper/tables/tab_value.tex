@@ -1,0 +1,32 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{What deciding early buys and costs. For the free validation ranking at each checkpoint: the fraction of the 40-epoch budget saved if every run is stopped there, and the resulting top-1 simple regret (fraction of test accuracy). The saving is per run; if the selected run must then be trained to the full budget the pool-level saving is $(M-1)(T-t)/(MT)$, which is 62.5\% rather than 75\% at $t=10$ with $M=6$.}
+\label{tab:value}
+\begin{tabular}{lccc}
+\toprule
+pool & stop at epoch & budget saved & top-1 regret \\
+\midrule
+C10 cross & 10 & 75\% & 0.001410 \\
+C10 cross & 20 & 50\% & 0.001190 \\
+C10 cross & 30 & 25\% & 0.000540 \\
+C10 cross & 40 & 0\% & 0.000540 \\
+\midrule
+C100 cross & 10 & 75\% & 0.000350 \\
+C100 cross & 20 & 50\% & 0.000000 \\
+C100 cross & 30 & 25\% & 0.000000 \\
+C100 cross & 40 & 0\% & 0.000700 \\
+\midrule
+CIFAR-100 control & 10 & 75\% & 0.000000 \\
+CIFAR-100 control & 20 & 50\% & 0.000000 \\
+CIFAR-100 control & 30 & 25\% & 0.000000 \\
+CIFAR-100 control & 40 & 0\% & 0.000000 \\
+\midrule
+C100 transformer & 10 & 75\% & 0.016820 \\
+C100 transformer & 20 & 50\% & 0.013320 \\
+C100 transformer & 30 & 25\% & 0.000000 \\
+C100 transformer & 40 & 0\% & 0.000000 \\
+\bottomrule
+\end{tabular}
+\end{table}

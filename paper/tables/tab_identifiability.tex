@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Pool identifiability at the level of the protocol target. The top-1 pair is tested with a paired test over the seeds the two configurations share: the gap, its 95\% paired interval, the paired minimum detectable difference at 80\% power, and whether the gap exceeds the detectable difference (column `res.'). The last two columns select the top two on one half of the seeds and test them on the other (924 splits): the frequency with which that held-out order is significant and the mean held-out gap in points. That frequency is descriptive, because the splits overlap and the pair is selected on the same seeds; inference is in Table~\ref{tab:paired}. Accuracies are fractions of the test set.}
+\label{tab:identifiability}
+\begin{tabular}{lcccccc}
+\toprule
+pool & top-1 & 95\% CI & MDE & res. & held-out sig. & held-out gap \\
+\midrule
+C10 cross & 0.0013 & [+0.0001, +0.0025] & 0.0017 & no & 15.9\% & +0.13 \\
+C100 cross & 0.0021 & [+0.0016, +0.0026] & 0.0008 & yes & 100.0\% & +0.21 \\
+C100 control & 0.0750 & [+0.0731, +0.0769] & 0.0026 & yes & 100.0\% & +7.50 \\
+C100 ViT & 0.0147 & [+0.0126, +0.0169] & 0.0030 & yes & 100.0\% & +1.47 \\
+\bottomrule
+\end{tabular}
+\end{table*}

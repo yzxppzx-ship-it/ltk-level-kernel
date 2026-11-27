@@ -1,0 +1,32 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\caption{Baselines that are cheaper than, or as cheap as, the kernel, paired against the free validation ranking at the seed level. $\Delta$ is the mean over checkpoints of $\mathrm{SR}_{\text{ranker}}-\mathrm{SR}_{B0}$ in percentage points (negative = the alternative is better than B0); $p_{\mathrm{ex}}$ is the exact paired sign-flip test and $p_{\mathrm{Holm}}$ corrects it over the sixteen tests of this table (four pools by four baselines). The running mean and the last-three mean smooth the observable stream; validation loss uses the kernel's own modality; DTW orders runs by the distance of their prefix to the current leader's prefix and returns the leader by construction.}
+\label{tab:extra_baselines}
+\begin{tabular}{llccc}
+\toprule
+pool & baseline & $\Delta$ (pp) & $p_{\mathrm{ex}}$ & $p_{\mathrm{Holm}}$ \\
+\midrule
+C10 cross & $\overline{\text{val acc}}$ over prefix & -0.0296 & 0.2676 & 1.0000 \\
+C10 cross & val acc, last 3 & -0.0419 & 0.1084 & 1.0000 \\
+C10 cross & val loss & +0.3927 & 0.0010 & 0.0147 \\
+C10 cross & DTW to leader & +0.0000 & 1.0000 & 1.0000 \\
+\midrule
+C100 cross & $\overline{\text{val acc}}$ over prefix & -0.0300 & 0.0156 & 0.2188 \\
+C100 cross & val acc, last 3 & -0.0200 & 0.0312 & 0.4062 \\
+C100 cross & val loss & -0.0250 & 0.0469 & 0.5625 \\
+C100 cross & DTW to leader & +0.0000 & 1.0000 & 1.0000 \\
+\midrule
+CIFAR-100 control & $\overline{\text{val acc}}$ over prefix & +0.0000 & 1.0000 & 1.0000 \\
+CIFAR-100 control & val acc, last 3 & +0.0000 & 1.0000 & 1.0000 \\
+CIFAR-100 control & val loss & +0.0000 & 1.0000 & 1.0000 \\
+CIFAR-100 control & DTW to leader & +0.0000 & 1.0000 & 1.0000 \\
+\midrule
+C100 transformer & $\overline{\text{val acc}}$ over prefix & +0.8635 & 0.0005 & 0.0078 \\
+C100 transformer & val acc, last 3 & -0.0350 & 0.6406 & 1.0000 \\
+C100 transformer & val loss & -0.0675 & 0.3516 & 1.0000 \\
+C100 transformer & DTW to leader & +0.0000 & 1.0000 & 1.0000 \\
+\bottomrule
+\end{tabular}
+\end{table}
