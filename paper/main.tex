@@ -51,29 +51,26 @@ Is a Level Kernel on Rank-One Pools: Identity, Audit, and a Design-Time Screen}
 
 
 \begin{abstract}
-Early model selection ranks candidate training runs from a prefix of their learning curves.
-What can a trajectory kernel on pool-standardised loss prefixes measure? If the
-between-run curve matrix is rank one---\nRhoOneMinPct--\nRhoOneMaxPct\% of the variance at the
-final checkpoint on four CIFAR-scale pools, median \nLcbRhoMedian{} on \nLcbNPools{} public
-pools---the kernel is a level kernel: its distance is a function of the rank-one loadings, its
-Gram matrix is exactly constant in the checkpoint, and any single-valued functional of it has
-a fixed top pick. At the measured premise the matrix drifts by
-\nCenDriftMinPct--\nCenDriftMaxPct\%, yet the top pick is identical in every one of
-\nAnchorCells{} cells: the identity is inherited and the stability verified; no cell is
-certified by the perturbation bound. We audit four deployable uses: similarity to the leader is the
-baseline for any positive-semidefinite unit-diagonal kernel; kernel PCA returns the level
-extreme; power-law extrapolation duplicates it; only kernel ridge regression differs, and it
-is worse on all four. On \nLcbNDatasets{} LCBench datasets and \nLcbNPools{} pools the free
-baseline wins in all three families (kernel PCA: \nLcbDeltaKpcaRsmall/\nLcbDeltaKpcaRlarge/\nLcbDeltaKpcaRtight); a cross-dataset learner
-(\nLcbNrLearned{} vs \nLcbNrBzero) and LC-PFN (\nLcpfnLcbNr{} vs \nLcbNrBzero) do not close
-the gap. The level rule's cost is a retrospective decomposition for
-a completed pool: of its $R^2=\nTransferRtwo$, \nTransferNrRtwo{} comes from the earlier
-regret alone, so we report persistence, not a forecast. The object is the radial-basis
-loss-trajectory kernel; the loss-path, neural-tangent and
-neural-path kernels are outside its scope, and a kernel on the validation-accuracy curve is
-untested. For practice, the paper turns the identity into a three-number check---the rank-one
-share, the loss--accuracy rank correlation, and the price of the level rule---that can be run
-on a finished pilot.
+Early model selection ranks candidate neural-network training runs from a prefix of their learning
+curves. What can a trajectory kernel on pool-standardised loss prefixes measure? If the
+between-run matrix is rank one---\nRhoOneMinPct--\nRhoOneMaxPct\% of the variance at the final
+checkpoint on four CIFAR-scale pools, median \nLcbRhoMedian{} on \nLcbNPools{} public pools---it is
+a level kernel: distance is a function of the rank-one loadings, the Gram matrix is constant in the
+checkpoint, and every single-valued functional of it has a fixed pick. At the measured premise
+the centred matrix drifts by \nCenDriftMinPct--\nCenDriftMaxPct\%, yet the top pick is identical in
+all \nAnchorCells{} cells; none is certified by the perturbation bound. We audit four deployable
+uses: similarity to the leader is the baseline for any positive-semidefinite unit-diagonal kernel;
+kernel PCA returns the level extreme; power-law extrapolation duplicates it; kernel ridge regression
+differs and is worse on all four. On \nLcbNDatasets{} LCBench datasets and \nLcbNPools{}
+pools the free baseline wins in all three families (kernel PCA:
+\nLcbDeltaKpcaRsmall/\nLcbDeltaKpcaRlarge/\nLcbDeltaKpcaRtight), and neither a cross-dataset
+learner (\nLcbNrLearned{} vs \nLcbNrBzero) nor LC-PFN (\nLcpfnLcbNr{} vs \nLcbNrBzero) closes the
+gap. The level rule's cost is a retrospective decomposition: of its $R^2=\nTransferRtwo$,
+\nTransferNrRtwo{} is the earlier regret alone, so we report persistence, not a forecast. The
+object is the radial-basis loss-trajectory kernel; the loss-path, neural-tangent and neural-path
+kernels are out of scope; a kernel on the validation-accuracy curve is untested. For practice, it
+reduces to a three-number check---rank-one share, loss--accuracy rank correlation,
+price of the level rule---runnable on a finished pilot.
 \end{abstract}
 
 \begin{keyword}
@@ -375,8 +372,8 @@ and hence the normalisation.
 
 A kernel alone does not rank, and the literature contains no canonical recipe. This is not a
 detail: the choice of operationalisation determines what a comparison can find, so we
-evaluate the four natural deployable uses of the same kernel and separate them from rankers
-that
+evaluate the four natural deployable operationalisations of the same kernel against the free
+baseline, and separate them from rankers that
 need future information.
 
 \emph{Deployable} rankers use only what exists at checkpoint $t$:
@@ -712,9 +709,9 @@ checkpoints, the
 level order stays strongly negative ($\tau_{\ell a}=\nHetTau$ at the final checkpoint), and the
 kernel's pick equals the level rule's pick in \nHetKpcaLevelShare\% of the
 \nHetNCellsPick{} (subset, seed, checkpoint) cells drawn from \nHetNSubsets{} random
-six-configuration subsets---92.8\% of cells, not 92.8\% of the subsets; the share of subsets
+six-configuration subsets---\nHetKpcaLevelShare\% of cells, not \nHetKpcaLevelShare\% of the subsets; the share of subsets
 with identical picks at every checkpoint is a different and smaller number, which we do not
-report. The 18 candidate slots hold \nHetNDistinct{} distinct configurations
+report. The \nHetNCandidates{} candidate slots hold \nHetNDistinct{} distinct configurations
 (\texttt{cross\_3} and \texttt{sep2\_1} are the same run, recorded twice).
 Diversity along these axes is diversity along the level axis. We
 state the obvious limit: this is a re-slicing of runs we already had, not a new training
@@ -1274,7 +1271,7 @@ event and the pooling unit, because the answer depends on all four.
 standard deviation over runs (configurations crossed with seeds). The curves rise overall but
 are not monotone; CIFAR-100 starts about a fifth above the CIFAR-10 level and ends two to four
 times as high, depending on the pool. The rise shares most of its trend with validation accuracy
-(Table~\ref{tab:spectral}), so the curve is not an independent diagnostic of a spectral
+(Section~\ref{sec:deff}), so the curve is not an independent diagnostic of a spectral
 process.}
 \label{fig:deff}
 \end{figure*}
@@ -1585,7 +1582,7 @@ general claim---because treating checkpoints as independent shrinks the interval
 factor without adding information.
 
 \paragraph{Limitations and future work} Four constructed pools, one public benchmark, two
-datasets and a single GPU bound what these results can claim. The external benchmark has no
+constructed datasets (CIFAR-10 and CIFAR-100) and a single GPU bound what these results can claim. The external benchmark has no
 seeds; a benchmark
 with repeated runs would let the resolution screen and the ranker comparison be done at the
 same level. The strongest remaining experiment is a \emph{pool-aware} use of LC-PFN's
